@@ -1,0 +1,127 @@
+def generate_portfolio_html(name, age, address, university, skills, hobbies):
+    """Generates the HTML content for a personal portfolio page."""
+    
+    # HTML structure and CSS styling are embedded within the Python string.
+    # A cleaner approach for larger projects would be to use a templating engine like Jinja2.
+    html_content = f"""
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{name}'s Portfolio</title>
+        <style>
+            body {{
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+                background-color: #f4f4f4;
+                color: #333;
+                line-height: 1.6;
+            }}
+            .container {{
+                max-width: 900px;
+                margin: 20px auto;
+                padding: 20px;
+                background-color: #fff;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                border-radius: 8px;
+            }}
+            header {{
+                text-align: center;
+                padding-bottom: 20px;
+                border-bottom: 2px solid #ddd;
+            }}
+            header h1 {{
+                margin: 0;
+                font-size: 2.5em;
+                color: #0056b3;
+            }}
+            .section {{
+                margin-top: 20px;
+            }}
+            .section h2 {{
+                border-left: 4px solid #0056b3;
+                padding-left: 10px;
+                color: #0056b3;
+            }}
+            ul {{
+                list-style-type: none;
+                padding: 0;
+            }}
+            li {{
+                margin-bottom: 8px;
+            }}
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>{name}</h1>
+                <p>{age} years old | {address}</p>
+            </header>
+            
+            <section class="section">
+                <h2>Education</h2>
+                <p><strong>{university}</strong></p>
+                <p><em>(Add your Degree/Course here)</em></p>
+            </section>
+            
+            <section class="section">
+                <h2>Skills</h2>
+                <ul>
+                    {generate_list_items(skills)}
+                </ul>
+            </section>
+            
+            <section class="section">
+                <h2>Hobbies</h2>
+                <ul>
+                    {generate_list_items(hobbies)}
+                </ul>
+            </section>
+        </div>
+    </body>
+    </html>
+    """
+    return html_content
+
+def generate_list_items(items):
+    """Helper function to create HTML list items."""
+    list_items = ""
+    for item in items:
+        list_items += f"<li>{item}</li>\n"
+    return list_items
+
+# Data to be used for the portfolio
+my_name = "Angelo Grace C Rocha"
+my_age = "25"
+my_address = "Brgy Ma-ao Bago City Negros Occidental"
+my_university = "STI West Negros University"
+my_skills = [
+    "Good at learning new teaching lessons when it comes to work.",
+    "Can be friendly inside and outside work.",
+    "I can understand people who have a person in disability and senior citizen."
+]
+my_hobbies = [
+    "Cooking",
+    "Learning new recipes",
+    "Watching anime"
+]
+
+# Generate the HTML content
+portfolio_html = generate_portfolio_html(
+    my_name, 
+    my_age, 
+    my_address, 
+    my_university, 
+    my_skills, 
+    my_hobbies
+)
+
+# Save the HTML to a file
+file_name = "angelo_rocha_portfolio.html"
+with open(file_name, "w") as file:
+    file.write(portfolio_html)
+
+print(f"Portfolio HTML file '{file_name}' has been created successfully!")
